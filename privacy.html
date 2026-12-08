@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · Mereworth</title>
+  <meta name="description" content="How Mereworth stores data on your Mac, what online features send, and how to request deletion.">
+  <meta name="theme-color" content="#060a12">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <nav class="site-nav__inner" aria-label="Main">
+      <a class="brand" href="support.html">
+        <img src="assets/favicon.svg" width="28" height="28" alt="">
+        Mereworth
+      </a>
+      <ul class="nav-links">
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="doc-page" id="main">
+    <div class="doc-content">
+      <div class="doc-head">
+        <h1>Privacy policy</h1>
+        <p class="doc-lede">Mereworth opens and compares files on your Mac. Optional downloads, lookups, and locus briefs use a network connection.</p>
+      </div>
+
+      <section id="local">
+        <h2>Files on your Mac</h2>
+        <p>Mereworth opens files, displays reads, and compares measurements on your Mac. Mereworth has no account, analytics, advertising, or automatic support-report uploads. Library entries, notes, saved findings, and downloaded references stay on your Mac. Sessions and exports are saved where you choose. Files in a folder you sync or back up are handled under that service’s settings.</p>
+        <p>Saved sessions, studies, and comparisons can include labels you enter, sample identifiers, and genotypes. Reviewed study tables retain the source columns and your notes.</p>
+      </section>
+
+      <section id="network">
+        <h2>When you use an online feature</h2>
+        <p>Online requests go directly to the named service. Providers receive connection information, including your IP address, and handle the request under their own privacy and retention terms.</p>
+        <dl class="doc-list">
+          <dt>Downloads</dt>
+          <dd>Choose a download to request public files and their companion indexes or checksums where applicable. Examples include gene annotations from EMBL-EBI, variant databases and recombination maps from NCBI, variant-effect prediction tables from Zenodo, and a reference tree package from GitHub.</dd>
+          <dt>Public lookups</dt>
+          <dd>GWAS Catalog receives a variant identifier (rsID) or, when eligible, a GRCh38 chromosome and position. Follow-up requests can use identifiers and study accessions returned by the catalog. NCBI LitVar receives an rsID and NCBI PubMed receives up to five returned publication IDs to fetch titles and years. Other public identifier lookups requested by a connected AI agent can send gene, transcript, or variant identifiers and the requested build.</dd>
+          <dt>Comparisons across genome builds</dt>
+          <dd>Preparing some comparisons between files on different genome builds sends batches of variant IDs (rsIDs) to Ensembl for GRCh37 and GRCh38. Specific IDs may also go to NCBI RefSNP. Before approval, Mereworth shows the services and the IDs, or a preview and the total count for a large set. A list of IDs can reveal the sites the input files measure, including sites with no call.</dd>
+          <dt>Claude locus briefs</dt>
+          <dd>If you add an Anthropic API key, a locus brief can send the genome build, position, alleles, variant ID, gene names, and structured evidence from installed public databases to Anthropic. Genotype and strand orientation are included only if you explicitly include the genotype. Keys added in <strong>Mereworth → Modules &amp; Databases…</strong> are saved in the macOS Keychain and used to authenticate requests to the corresponding provider.</dd>
+          <dt>Browser links</dt>
+          <dd>When you open a link, your browser requests the page from the linked site. The URL can include a variant ID, position, or allele.</dd>
+        </dl>
+        <p>Before an in-app lookup, a comparison across builds, or a locus brief, Mereworth shows the destination and data for review. To decline, choose Cancel before you approve. When an agent requests a network module run (such as the GWAS Catalog or LitVar module), a locus brief, or a comparison across builds, Mereworth asks for your approval in the app as well as through the agent’s disclosure step. Public identifier lookups requested by an agent use Mereworth’s one-use disclosure step and the agent’s own approval settings.</p>
+        <p>For terms and privacy information, see <a href="https://www.ncbi.nlm.nih.gov/home/about/policies/">NCBI</a>, <a href="https://www.ebi.ac.uk/about/terms-of-use/">EMBL-EBI</a>, <a href="https://about.zenodo.org/privacy-policy/">Zenodo</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, and <a href="https://www.anthropic.com/legal">Anthropic</a>.</p>
+      </section>
+
+      <section id="agents">
+        <h2>Data shared with an AI agent</h2>
+        <p>When you approve a request for file results, Mereworth’s local MCP server returns the disclosed data to the agent client. The client may send those results to its model provider under the client’s settings and the provider’s terms. Review both before you approve a request that includes data from your files.</p>
+      </section>
+
+      <section id="deletion">
+        <h2>Keeping and removing data</h2>
+        <p>Use <strong>File → Library</strong> to remove a dataset entry, finding, or saved report. Removing a Library entry leaves the original file in place. Delete saved sessions, studies, comparisons, and exported files in Finder. Some downloaded references have a <strong>Delete downloaded data</strong> button in the view that uses them. To remove other downloaded reference files, quit Mereworth and delete Mereworth’s copies in Finder. Remove saved service keys in <strong>Mereworth → Modules &amp; Databases…</strong>.</p>
+        <p>To stop sharing, decline future requests in the approval dialog. An approved request already sent is handled by its recipient. Contact that provider about deleting data it holds. Manage any copies in backups or synced folders separately.</p>
+      </section>
+
+      <section id="website-support">
+        <h2>Website and support email</h2>
+        <p>This site serves its images and styles from its own address and uses system fonts. It has no analytics, advertising, or tracking cookies. When GitHub Pages serves this site, GitHub receives connection information under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>
+        <p>Emailing support shares your address, message, and any attachments with Mereworth support through Gmail. Support uses that information to answer requests and investigate reported problems. For a privacy question or to request deletion of a support message, email <a href="mailto:kingtelomere@gmail.com">kingtelomere@gmail.com</a>. Gmail’s own handling is covered by <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
+      </section>
+
+    </div>
+  </main>
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <div>
+        <p class="word"><a href="support.html">Mereworth</a></p>
+        <p>Genome browser for Mac.</p>
+      </div>
+      <ul class="foot-links" aria-label="Footer">
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

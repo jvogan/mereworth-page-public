@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="title description">
+  <title id="title">Mereworth 32-pixel app icon</title>
+  <desc id="description">An optically simplified Mereworth waveform and locus cursor.</desc>
+  <defs>
+    <linearGradient id="field" x1="16" y1="2.75" x2="16" y2="28.75" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFDFF"/>
+      <stop offset="1" stop-color="#E7F0F8"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="3" y="3" width="26" height="26" rx="6.3" fill="url(#field)"/>
+  <path d="M7 16H10L11.5 14L13 18L15.5 10L18 22L20 13.5L22 18L23.5 16H25"
+        fill="none" stroke="#17212B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="9" width="2" height="14" rx="1" fill="#0878E3"/>
+</svg>

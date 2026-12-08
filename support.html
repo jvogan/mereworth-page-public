@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Mereworth</title>
+<meta name="description" content="Open files and their indexes in Mereworth, connect an AI agent over MCP, reopen saved work, and contact support.">
+<meta name="theme-color" content="#060a12">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+<nav class="site-nav__inner" aria-label="Main">
+<a class="brand" href="support.html">
+<img src="assets/favicon.svg" width="28" height="28" alt="">
+Mereworth
+</a>
+<ul class="nav-links">
+<li><a href="support.html" aria-current="page">Support</a></li>
+<li><a href="privacy.html">Privacy</a></li>
+</ul>
+</nav>
+</header>
+<main class="doc-page" id="main">
+<div class="doc-content">
+<div class="doc-head">
+<h1>Support</h1>
+<p class="doc-lede">Open files and their indexes, try sample data, connect an AI agent, or reopen saved work.</p>
+<a class="contact-link" href="mailto:kingtelomere@gmail.com">Send support email</a>
+</div>
+
+<nav class="doc-toc" aria-label="On this page">
+<ul>
+<li><a href="#formats">Open a file</a></li>
+<li><a href="#practice">Sample data</a></li>
+<li><a href="#connect">Connect an AI agent</a></li>
+<li><a href="#problems">Troubleshooting</a></li>
+<li><a href="#contact">Contact support</a></li>
+</ul>
+</nav>
+
+<section id="formats">
+<h2>Open a file</h2>
+<p>Choose <strong>File → Open…</strong> or drag files onto the window. Mereworth runs on Apple silicon Macs with macOS 14 or later.</p>
+<dl class="doc-list">
+<dt>Variant calls</dt>
+<dd>Open plain VCF, BGZF-compressed VCF, or BCF 2.2. With an index (TBI or CSI for BGZF VCF, CSI for BCF), a variant file up to 32 GiB opens by region. Files loaded in full share a 512 MiB limit.</dd>
+<dt>Aligned reads</dt>
+<dd>Choose <strong>File → Open Reads on a Reference…</strong>, then select one or two BAM files, a BAI or CSI index for each, and the matching reference FASTA with its FAI.</dd>
+<dt>Signal and intervals</dt>
+<dd>Open BigWig, BigBed, BED, bedGraph, WIG, narrowPeak, or broadPeak. To compare replicate signal at candidate peaks, open a study folder or its sample sheet, then check which file Mereworth assigned to each track.</dd>
+<dt>Reference and annotations</dt>
+<dd>Open a FASTA reference with its FAI to browse it by region. Add BGZF-compressed GFF3 or GTF annotations with a TBI or CSI index, and attach SAM alignments or TSV sample metadata to a variant workspace.</dd>
+<dt>Alignments and trees</dt>
+<dd>Open a UCSC MAF alignment, an aligned FASTA, or a Newick tree. In an alignment, choose <strong>Link tree…</strong> to match tree tips to sequence names.</dd>
+<dt>Sessions from other browsers</dt>
+<dd>Open an IGV Desktop session, UCSC saved settings, a custom-track backup, or a one-file UCSC track hub. Mereworth shows the assembly, tracks, and settings for review before it opens them.</dd>
+</dl>
+</section>
+
+<section id="practice">
+<h2>Open sample data</h2>
+<ol class="doc-steps">
+<li>Choose <strong>Practice → Try Example ATAC Study…</strong></li>
+<li>Choose a folder for your editable copy of the study.</li>
+<li>Select a peak to compare its four replicate tracks.</li>
+<li>Add a review note and save the study.</li>
+</ol>
+<p>For practice with variants and reads, choose <strong>Practice → Open Practice Data…</strong> and select a lesson. The lessons use small synthetic files and work offline.</p>
+</section>
+
+<section id="connect">
+<h2>Connect an AI agent</h2>
+<p>Mereworth includes an MCP server that your agent starts on your Mac with <code>--mcp</code>. Register Mereworth once with your agent's command or configuration entry, then start a new session. If you keep Mereworth in another folder, update the path.</p>
+
+<h3>Claude Code</h3>
+<pre tabindex="0" aria-label="Claude Code setup command"><code>claude mcp add --scope user mereworth -- \
+"/Applications/Mereworth.app/Contents/MacOS/Mereworth" --mcp</code></pre>
+
+<h3>Codex</h3>
+<pre tabindex="0" aria-label="Codex setup command"><code>codex mcp add mereworth -- \
+"/Applications/Mereworth.app/Contents/MacOS/Mereworth" --mcp</code></pre>
+
+<h3>Grok Build</h3>
+<pre tabindex="0" aria-label="Grok Build setup command"><code>grok mcp add mereworth -- \
+"/Applications/Mereworth.app/Contents/MacOS/Mereworth" --mcp</code></pre>
+
+<h3>Gemini in Antigravity and other MCP clients</h3>
+<p>Add this entry to the client's MCP server configuration, in the file that lists <code>mcpServers</code>:</p>
+<pre tabindex="0" aria-label="MCP server configuration entry"><code>{
+  "mcpServers": {
+    "mereworth": {
+      "command": "/Applications/Mereworth.app/Contents/MacOS/Mereworth",
+      "args": ["--mcp"]
+    }
+  }
+}</code></pre>
+
+<h3>Try a first request</h3>
+<p>Ask your agent: “Use Mereworth to find the coordinates of EGFR on GRCh38.” The reply comes from Mereworth's built-in GENCODE gene index.</p>
+<p>For a gene's variant calls, Mereworth reads a plain or BGZF VCF up to 128 MiB that declares the genome build you name. Replies label samples with generated IDs.</p>
+<p>When a request returns data from your files, Mereworth first reports what the result contains. After your agent repeats the request with a one-time approval, Mereworth returns the data. To review each request before it runs, keep tool approvals turned on in your agent. The <a href="privacy.html#agents">privacy policy</a> explains what happens to data your agent receives.</p>
+
+<h3>Other ways to work with an agent</h3>
+<p>Mereworth's controls have accessibility identifiers and labels. Agents that operate Mac apps open files, select sites, and read results. Copy the selected record (<strong>Edit → Copy</strong>), source identity (<strong>Copy Record Identity</strong>), or visible range and genome build (<strong>Edit → Copy Locus</strong>). Your agent reads the copied text, saved JSON session snapshots, exported SVG track views, and reviewed studies exported and imported as TSV.</p>
+</section>
+
+<section id="problems">
+<h2>Troubleshooting</h2>
+<details id="missing-index">
+<summary>Mereworth asks for an index</summary>
+<p>Select the index made from that exact file. If you edited or replaced the file, rebuild its index. The <a href="#formats">file list</a> names the index for each format.</p>
+</details>
+<details id="file-moved">
+<summary>A file in a saved session moved</summary>
+<p>In <strong>File → Library</strong>, choose <strong>Relink</strong>, select the file in its new location, and choose <strong>Verify and Relink</strong>. Mereworth checks that you selected the same file before restoring the session.</p>
+</details>
+<details id="agent-missing">
+<summary>Show Mereworth's tools in your agent</summary>
+<p>After you add the server, start a new agent session. Check that the command or configuration points to <code>Mereworth.app/Contents/MacOS/Mereworth</code> and passes <code>--mcp</code>.</p>
+</details>
+</section>
+
+<section id="contact">
+<h2>Contact support</h2>
+<p>Send email to <a href="mailto:kingtelomere@gmail.com">kingtelomere@gmail.com</a> with the file type, Mereworth version, macOS version, and any error message. Describe your data, and keep genomic files and details that identify a person on your Mac.</p>
+<p>Choose <strong>Help → Report a Problem…</strong> to prepare a report on your Mac. Review it, then copy or save it to include with your email. Your description appears as you typed it.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+<div class="site-foot__inner">
+<div>
+<p class="word"><a href="support.html">Mereworth</a></p>
+<p>Genome browser for Mac.</p>
+</div>
+<ul class="foot-links" aria-label="Footer">
+<li><a href="support.html">Support</a></li>
+<li><a href="privacy.html">Privacy</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>
